@@ -24,7 +24,10 @@
       <span class="link-nav-label">数据链路：</span>
       <template v-for="(ref, i) in crossRefs" :key="ref.module">
         <span v-if="i > 0" class="link-arrow">→</span>
-        <a :href="`#/${ref.module}`" class="link-tag">{{ ref.label }}</a>
+        <RouterLink v-if="ref.module === 'sampling_package'" :to="'/sampling-package'" class="link-tag">
+          {{ ref.label }}
+        </RouterLink>
+        <a v-else :href="`#/${ref.module}`" class="link-tag">{{ ref.label }}</a>
       </template>
     </div>
 
@@ -160,7 +163,7 @@ const {
   createValues, createWarnings, expandedRow, currentRole, canCreate, crossRefs,
   stats, statusSummary, getRowRefs, toggleRowRefs, getAvailableActions,
   isWarnAction, isActionDisabled, onFieldChange, resetFilters, exportRows,
-  openCreate, submitCreate, runAction,
+  openCreate, submitCreate, runAction, reload,
 } = useWorkbench(() => props.moduleKey)
 </script>
 

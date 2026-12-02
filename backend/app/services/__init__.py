@@ -7,6 +7,7 @@ from app.services.tracking_device import TrackingDeviceService
 from app.services.location_record import LocationRecordService
 from app.services.behavior_observe import BehaviorObserveService
 from app.services.habitat_survey import HabitatSurveyService
+from app.services.sampling_package import SamplingPackageService
 from app.services.population_census import PopulationCensusService
 from app.services.migration_track import MigrationTrackService
 from app.services.rescue_record import RescueRecordService
@@ -27,6 +28,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "location_record": LocationRecordService(),
     "behavior_observe": BehaviorObserveService(),
     "habitat_survey": HabitatSurveyService(),
+    "sampling_package": SamplingPackageService(),
     "population_census": PopulationCensusService(),
     "migration_track": MigrationTrackService(),
     "rescue_record": RescueRecordService(),

@@ -48,6 +48,7 @@ const navItems = [
   { label: "位置记录", path: "/location_record" },
   { label: "行为观测", path: "/behavior_observe" },
   { label: "栖息地调查", path: "/habitat_survey" },
+  { label: "采样包交接", path: "/sampling-package" },
   { label: "种群普查", path: "/population_census" },
   { label: "迁徙路线", path: "/migration_track" },
   { label: "救护记录", path: "/rescue_record" },

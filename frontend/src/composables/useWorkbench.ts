@@ -58,10 +58,12 @@ const linkMap: Record<string, { module: string; label: string }[]> = {
     { module: 'public_education', label: '公众宣教' },
   ],
   habitat_survey: [
+    { module: 'sampling_package', label: '采样包交接' },
     { module: 'population_census', label: '种群普查' },
     { module: 'data_analysis', label: '数据分析' },
   ],
   population_census: [
+    { module: 'sampling_package', label: '采样包交接' },
     { module: 'habitat_survey', label: '栖息地调查' },
     { module: 'data_analysis', label: '数据分析' },
     { module: 'annual_summary', label: '年度总结' },

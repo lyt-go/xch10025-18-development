@@ -66,6 +66,27 @@ class Store:
     def find(self, module, entry_id):
         return next((row for row in self.rows(module) if row["id"] == entry_id), None)
 
+    def write_module(self, module: str, records: list[dict]) -> None:
+        """写回一个模块的记录。
+
+        若当前正处于 ``edit(module)`` 事务中，则复用该事务连接，使跨模块镜像
+        （例如采样包采用后写入种群普查确认）与主记录在同一事务内提交；
+        否则自行开一个短事务。
+        """
+        active = self.active.get()
+        if active is not None:
+            db, _current, _records = active
+            db.execute(
+                "UPDATE modules SET records=? WHERE name=?",
+                (json.dumps(records, ensure_ascii=False), module),
+            )
+            return
+        with closing(self.connect()) as db, db:
+            db.execute(
+                "UPDATE modules SET records=? WHERE name=?",
+                (json.dumps(records, ensure_ascii=False), module),
+            )
+
     def overview(self):
         with closing(self.connect()) as db:
             modules = []
